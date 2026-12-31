@@ -54,8 +54,9 @@ jobs:
           TOTAL=$(python3 render.py list | grep -v '^total' | tail -1 | awk '{print $1}')
           echo "shots total index: $TOTAL"
           if [ "${{ inputs.mode }}" = "smoke" ]; then python3 render.py 0; else
-            RUN=a python3 render.py $(seq 0 $TOTAL) & P1=$!
-            RUN=b python3 render.py $(seq 0 $TOTAL) & P2=$!
+            N=$((TOTAL+1)); H=$((N/2))
+            RUN=a python3 render.py $(seq 0 $H) & P1=$!
+            RUN=b python3 render.py $(seq $((H+1)) $TOTAL) & P2=$!
             wait $P1; wait $P2
           fi
       - name: "6) Finish + QC + thumbnail"

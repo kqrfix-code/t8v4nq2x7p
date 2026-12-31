@@ -1,7 +1,7 @@
 #!/bin/bash
 # run once, inside a working copy of this folder
 set -e
-pip install --break-system-packages -q numpy scipy opencv-python-headless mapbox_earcut uharfbuzz fonttools soundfile playwright onnxruntime shapely skia-python pyproj h5py pyshp 2>&1 | grep -i "^error" || true
+pip install --break-system-packages -q numpy scipy opencv-python-headless Pillow mapbox_earcut uharfbuzz fonttools soundfile playwright onnxruntime shapely skia-python pyproj h5py pyshp 2>&1 | grep -i "^error" || true
 command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
 command -v clang >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq clang; }
 V=$(clang -dumpversion | cut -d. -f1)
