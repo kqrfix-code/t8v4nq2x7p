@@ -41,6 +41,12 @@ jobs:
       - name: "4) Rules + sounds check"
         working-directory: scripts
         run: python3 rules.py || true; python3 sounds.py || true
+      - name: "4b) Textures (labels.py via Chromium)"
+        working-directory: scripts
+        run: |
+          python3 -m playwright install --with-deps chromium
+          python3 labels.py
+          echo "textures: $(ls tex/*.png 2>/dev/null | wc -l)"
       - name: "5) Render shots (30fps, frame-by-frame)"
         working-directory: scripts
         run: |
