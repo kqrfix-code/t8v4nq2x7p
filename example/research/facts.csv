@@ -1,0 +1,34 @@
+angle,claim,value,unit,date,source,url,read,agree,note
+time,أول مطعم لماكدونالدز مع كروك في ديس بلينز,1955-04-15,,1955,Company Histories,https://www.company-histories.com/McDonalds-Corporation-Company-History.html,full,2,
+time,أول محل صب واي في بريدجبورت,1965-08,,1965,Subway,https://subway.com/en-ca/aboutus/history,full,2,
+time,صب واي تجاوز ماكدونالدز في العالم,"33,749 مقابل 32,737",محل,2010-12,CNN Money,https://money.cnn.com/2011/03/07/news/companies/subway_mcdonalds/index.htm,full,3,
+place,19 محل صب واي داخل كيلومتر من 151 شارع إيست راندولف في شيكاغو,19,محل,2024-03,stiles/locations,https://github.com/stiles/locations,computed,1,مسافة على الإهليلج، والمحل نفسه محسوب
+place,984 محلاً أقرب صب واي إليها على أقل من 500 متر,984,محل,2024-03,stiles/locations,https://github.com/stiles/locations,computed,1,"4.6% من 21,229"
+object,الدبوس على الخريطة: كل محل موقع بإحداثيات,"21,229",موقع,2024-03,stiles/locations,https://github.com/stiles/locations,computed,1,
+money,إيجارات ماكدونالدز من أصحاب المطاعم,"10,442",مليون دولار,2025,McDonald’s 10-K,https://www.lobbyregister.bundestag.de/media/6a/f9/769258/10-k-2025.pdf,full,1,"من 16,548، أي 63%"
+money,رسوم الاسم لماكدونالدز,"6,018",مليون دولار,2025,McDonald’s 10-K,https://www.lobbyregister.bundestag.de/media/6a/f9/769258/10-k-2025.pdf,full,1,
+money,صب واي تأخذ من المبيعات,8,%,2018,AOL,https://www.aol.com/article/finance/2018/04/20/heres-what-it-costs-to-open-a-subway-restaurant/23416447,full,2,و4.5% للإعلان
+money,تكلفة فتح صب واي,"105,800 إلى 393,600",دولار,2018,AOL,https://www.aol.com/article/finance/2018/04/20/heres-what-it-costs-to-open-a-subway-restaurant/23416447,full,1,و2026: من 263 ألفاً إلى 630 ألفاً
+decision,ماكدونالدز تشتري الأرض أو تستأجرها ثم تؤجرها,1956,,1956,Tasting Table,https://www.tastingtable.com/2167355/percent-mcdonalds-locations-owned-franchisees/,snippet,2,
+decision,صب واي تبدأ البيع بالامتياز بعد 16 محلاً,1974,,1974,Subway,https://subway.com/en-ca/aboutus/history,full,2,الهدف كان 32 في عشر سنوات
+documents,التقرير السنوي لماكدونالدز,,,2025,McDonald’s 10-K,https://www.lobbyregister.bundestag.de/media/6a/f9/769258/10-k-2025.pdf,full,1,قُرئ على ثلاثة أجزاء
+cause,العقد لا يعطي صاحب المحل منطقة خاصة,,,,Cleveland Scene,https://www.clevescene.com/?p=280750,full,1,
+cause,توسع زائد وعروض رخيصة ومنافسون أقوى,,,,NRN,https://www.nrn.com/quick-service/why-subway-is-shrinking,snippet,3,
+numbers,صافي إغلاق صب واي في أمريكا في عشر سنوات,"8,345",محل,2016-2025,QSR,https://www.qsrmagazine.com/story/subway-cuts-hundreds-more-stores-as-rightsizing-effort-continues/,full,2,"مجموع السلسلة = 27,118 − 18,773"
+numbers,"ماكدونالدز 10,000 ثم 20,000",1988 ثم 1996,,,Company Histories,https://www.company-histories.com/McDonalds-Corporation-Company-History.html,full,2,
+context,ماكدونالدز أغلق أكثر من 700 مطعم بعد توسع سريع,700+,مطعم,2002-2003,Company Histories,https://www.company-histories.com/McDonalds-Corporation-Company-History.html,full,1,واشتكى أصحاب المطاعم في التسعينيات
+counter,رد صب واي: الرسالة لا تمثل الغالبية العظمى,,,2021,QSR,https://www.qsrmagazine.com/growth/finance/subway-franchisees-demand-change-open-letter/,full,2,
+counter,صب واي تقول إنها تنقل المحال إلى مواقع أفضل، وأكثر من نصف افتتاحات 2025 إعادة فتح,499,محل,2025,QSR,https://www.qsrmagazine.com/story/subway-cuts-hundreds-more-stores-as-rightsizing-effort-continues/,full,2,
+before_after,محال صب واي في أمريكا: القمة والآن,"27,118 ثم 18,773",محل,2015-2025,QSR,https://www.qsrmagazine.com/story/subway-cuts-hundreds-more-stores-as-rightsizing-effort-continues/,computed,2,
+arab,أول صب واي خارج أمريكا الشمالية في البحرين,1984,,1984,Subway,https://subway.com/en-ca/aboutus/history,full,2,ماكدونالدز البحرين 15 ديسمبر 1994
+arab,أول صب واي في الرياض، شارع العليا,1993-01,,1993,عكاظ,https://www.okaz.com.sa/ampArticle/2054489,snippet,2,
+arab,أول ماكدونالدز في الرياض,1993-12-08,,1993,Wikipedia,https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants,full,1,موقع الشركة يؤكد السنة فقط
+arab,صب واي توقع للعودة إلى البحرين,2023,,2023,Subway,https://newsroom.subway.com/2023-06-29-Subway-R-Celebrates-15-New-Master-Franchise-Agreements-Since-2021,full,1,
+visual,مباني وسط شيكاغو وعدد أدوارها,"2,600",مبنى,2015,City of Chicago,https://github.com/Chicago/osd-building-footprints,computed,1,برج سيرز 110 أدوار: صحيح
+visual,شوارع شيكاغو,"2,902",قطعة,,City of Chicago,https://github.com/Chicago/osd-street-center-line,computed,1,
+unknown,سنة ظهور اسم صب واي تختلف بين المصادر,1968 أو 1972,,,Subway / Wikipedia,https://subway.com/en-ca/aboutus/history,full,2,لا يدخل النص
+affected,أكثر من مئة صاحب محل، عندهم 250 محلاً، كتبوا رسالة مفتوحة,100+,صاحب محل,2021,QSR,https://www.qsrmagazine.com/growth/finance/subway-franchisees-demand-change-open-letter/,full,3,اتهام منسوب إلى أصحابه
+global,ماكدونالدز خرج من بلدان: بوليفيا وآيسلندا وروسيا وغيرها,,,,Wikipedia,https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants,full,1,
+today,ماكدونالدز في العالم,"46,554",مطعم,2026-09,Economy Insights,https://www.economyinsights.com/p/countries-with-the-most-mcdonalds-restaurants,snippet,2,
+today,صب واي في أمريكا,"18,773",محل,2025-12,Restaurant Dive,https://www.restaurantdive.com/news/subway-closes-3k-units-since-2021/819216/,full,2,
+today,بيع صب واي بنحو 9.6 مليار دولار,9.6,مليار دولار,2024-04,WSJ عبر Everything PR,https://everything-pr.com/subway-franchise-pr,snippet,2,

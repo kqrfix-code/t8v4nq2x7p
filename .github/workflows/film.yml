@@ -1,0 +1,68 @@
+name: Miniature Motion Film AVX-512
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "smoke = فحص سريع | film = الفيلم الكامل"
+        type: choice
+        options: [smoke, film]
+        default: smoke
+      title:
+        description: "عنوان ملف الفيلم"
+        type: string
+        default: "film"
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: "0) AVX-512 gate — المعالج أولاً"
+        run: |
+          grep -m1 "model name" /proc/cpuinfo || true
+          echo "cores: $(nproc)"; free -h | head -2
+          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F: YES — AVX-512 confirmed"; grep -o 'avx512[a-z0-9_]*' /proc/cpuinfo | sort -u | tr '\n' ' '; echo; else echo "AVX512F: NO — this runner lacks AVX-512 (re-run to get another machine)"; fi
+      - name: "1) Setup engine (clang -march=native)"
+        working-directory: scripts
+        run: bash setup.sh
+      - name: "2) Research gate + text timing"
+        working-directory: scripts
+        run: |
+          if [ -f ../research/story.csv ]; then python3 story.py build || true; fi
+          if [ -f in/text.txt ]; then python3 story.py time in/text.txt || true; fi
+          ls -lh in/ ../research/ 2>/dev/null || true
+      - name: "3) Voice alignment / transcription (align.py)"
+        working-directory: scripts
+        run: |
+          if [ -f in/voice.mp3 ] || [ -f in/voice.wav ]; then python3 align.py; else echo "no voice yet — using bundled example timing"; cp ../example/in/text.txt in/text.txt; cp ../example/in/voice.mp3 in/voice.mp3; cp ../example/in/words.json in/words.json; cp ../example/in/voice.srt in/voice.srt; cp ../example/script.txt script.txt; fi
+          ls -lh in/ script.txt
+      - name: "4) Rules + sounds check"
+        working-directory: scripts
+        run: python3 rules.py || true; python3 sounds.py || true
+      - name: "5) Render shots (30fps, frame-by-frame)"
+        working-directory: scripts
+        run: |
+          python3 render.py list
+          N=$(python3 render.py list | grep -c '^' ); TOTAL=$(python3 render.py list | tail -1 | awk '{print $1}')
+          echo "shots total index: $TOTAL"
+          if [ "${{ inputs.mode }}" = "smoke" ]; then python3 render.py 0; else
+            RUN=a python3 render.py $(seq 0 $TOTAL) & P1=$!
+            RUN=b python3 render.py $(seq 0 $TOTAL) & P2=$!
+            wait $P1; wait $P2
+          fi
+      - name: "6) Finish + QC + thumbnail"
+        working-directory: scripts
+        run: |
+          if [ "${{ inputs.mode }}" = "smoke" ]; then echo "smoke mode: render only, no finish"; ls -lh out/seg/; else python3 finish.py "${{ inputs.title }}"; python3 qc.py || true; python3 thumb.py || true; ls -lh out/; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-output
+          path: |
+            scripts/out/**
+            scripts/in/words.json
+            scripts/in/voice.srt
+            scripts/script.txt
+          retention-days: 7
+          if-no-files-found: warn

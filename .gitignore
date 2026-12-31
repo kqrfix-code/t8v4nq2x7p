@@ -1,0 +1,6 @@
+cache/
+*.so
+__pycache__/
+out/
+prev/
+tex/
