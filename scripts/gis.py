@@ -18,11 +18,19 @@ from pyproj import Geod, Proj
 CACHE=os.path.expanduser('~/.cache/miniature-gis/'); NE='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'; WGS=Geod(ellps='WGS84')
 def fetch(name,url):
     p=CACHE+name
-    if not os.path.exists(p):
-        os.makedirs(CACHE,exist_ok=True); print('downloading',name,flush=True)
-        with urllib.request.urlopen(url,timeout=90) as r, open(p+'.part','wb') as f:
+    if os.path.exists(p): return p
+    os.makedirs(CACHE,exist_ok=True); print('downloading',name,flush=True)
+    tmp=p+f'.{os.getpid()}.part'
+    try:
+        with urllib.request.urlopen(url,timeout=90) as r, open(tmp,'wb') as f:
             while (b:=r.read(1<<20)): f.write(b)
-        os.replace(p+'.part',p)
+        try: os.link(tmp,p)
+        except FileExistsError: pass
+        os.unlink(tmp)
+    finally:
+        if os.path.exists(tmp):
+            try: os.unlink(tmp)
+            except OSError: pass
     return p
 _ne={}
 def ne(layer): # one Natural Earth layer: [(shape, properties)]
