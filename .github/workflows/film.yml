@@ -27,7 +27,7 @@ jobs:
         run: |
           grep -m1 "model name" /proc/cpuinfo || true
           echo "cores: $(nproc)"; free -h | head -2
-          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F: YES — AVX-512 confirmed"; grep -o 'avx512[a-z0-9_]*' /proc/cpuinfo | sort -u | tr '\n' ' '; echo; else echo "AVX512F: NO — this runner lacks AVX-512 (still renders, slower; re-run to get another machine)"; fi
+          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F: YES — AVX-512 confirmed"; grep -o 'avx512[a-z0-9_]*' /proc/cpuinfo | sort -u | tr '\n' ' '; echo; else echo "AVX512F: NO — engine.c requires AVX-512 intrinsics; failing fast so this shard is re-run on another machine"; exit 1; fi
       - name: "1) Setup engine (clang -march=native)"
         working-directory: scripts
         run: bash setup.sh
