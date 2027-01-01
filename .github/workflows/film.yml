@@ -118,9 +118,9 @@ jobs:
         with:
           name: audio-master
           path: scripts
-      - name: "Setup engine deps"
+      - name: "Setup ffmpeg only (no engine compile — assemble machine need not be AVX-512)"
         working-directory: scripts
-        run: bash setup.sh
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
       - name: "6) Finish + QC + thumbnail"
         working-directory: scripts
         run: |
