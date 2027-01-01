@@ -1,11 +1,11 @@
 # source: ENR Top 400 Contractors 2025 (2024 revenue)
-# source: Bechtel official project pages bechtel.com (Hoover Dam, Jubail Industrial City)
+# source: Bechtel official project page bechtel.com (Hoover Dam) — owner order 2027-01-01: US companies only, no Saudi station
 # source: American Water 2024 Annual Report
 # source: WM / Republic Services public filings via industry summaries
 # source: company histories Turner/Kiewit/Fluor/AECOM/Jacobs
 company,ownership,country,founded,revenue_2024_usd_bn,employees_note,key_projects,source_year
 Turner Construction,subsidiary of HOCHTIEF (public parent),USA,1902,20.2,largest US general contractor by ENR 2025,buildings hospitals data centers,ENR 2025
-Bechtel,private family-owned,USA,1898,15.9-20.6,50000+ employees May 2025,Hoover Dam Jubail Riyadh Metro Channel Tunnel,ENR 2025 / company
+Bechtel,private family-owned,USA,1898,15.9-20.6,50000+ employees May 2025,Hoover Dam Channel Tunnel,ENR 2025 / company
 Kiewit,employee-owned private,USA,1884,18.2,large private contractor,dams highways bridges energy,company/ENR
 Fluor,public NYSE:FLR,USA,1912,15.5,engineering construction,industrial energy government projects,company 2025
 AECOM,public NYSE:ACM,USA,1990 (as firm roots earlier),16.1,top design firm ENR,design program management infrastructure,ENR 2026
@@ -14,5 +14,3 @@ American Water,public NYSE:AWK regulated utility,USA,1886,4.68,14 million people
 WM (Waste Management),public NYSE:WM,USA,1968,25.2,29069 trucks 254-260 landfills,waste collection recycling landfills,2025 industry
 Republic Services,public NYSE:RSG,USA,1998 (roots earlier),16.6,waste recycling,collection landfills recycling,2024/2025
 Hoover Dam,project,USA-Nevada/Arizona,1931-1936,49 million cost then,4.4M cubic yards concrete 726 feet high,Six Companies incl Bechtel finished 2 years early,Bechtel official
-Jubail Industrial City,project,Saudi Arabia,mid-1970s-,687 sq miles 1106 sq km,peak 20000 workers/month 7% GDP contribution,Bechtel + Royal Commission,Bechtel official
-Riyadh Metro,project,Saudi Arabia,2013-2024,6 lines single phase,largest metro built in single phase,Bechtel-led consortium role,Bechtel blog 2024
