@@ -224,7 +224,7 @@ def trail(v,t,a,b,pts,col=HERO,w=DS.MAIN,head=True,out=None,dash=False):
 def years(v,t,a,b,L,i0,i1,y=560,x0=1640,x1=280,size=210,col=PAPER,move=None):
     """the road of years: L=['1935','1969',...] runs right to left. The marker travels from i0 to i1 and the year grows. Put focus() under it"""
     if t<a or t>b+.3: return
-    A_=seg(t,a,a+.25)*(1-ein(t,b,b+.28,2)); m0,m1=move or (a+.45,a+1.35); f=[int(q) for q in L]; X=[x0+(x1-x0)*((q-f[0])/(f[-1]-f[0])*.45+j/(len(L)-1)*.55) for j,q in enumerate(f)]; k=eio5(t,m0,m1); xm=X[i0]+(X[i1]-X[i0])*k; ev('go_year',m0,m1); e=eio(t,a,a+.6)
+    A_=seg(t,a,a+.25)*(1-ein(t,b,b+.28,2)); m0,m1=move or (a+.45,a+1.35); f=[int(q) for q in L]; X=[x0+(x1-x0)*((q-f[0])/(f[-1]-f[0])*.45+j/max(len(L)-1,1)*.55) if len(L)>1 else (x0+x1)/2 for j,q in enumerate(f)]; k=eio5(t,m0,m1); xm=X[i0]+(X[i1]-X[i0])*k; ev('go_year',m0,m1); e=eio(t,a,a+.6)
     line(v,[(x0+70,y),(x0+70+(x1-x0-140)*e,y)],DS.HAIR,col,A_*.45); line(v,[(X[0],y),(xm,y)],DS.MAIN,HERO,A_*seg(e,.3,1.))
     for j,q in enumerate(X):
         c=eout(e,j/len(X)*.7,j/len(X)*.7+.3,3); near=clamp(1-abs(q-xm)/90); line(v,[(q,y-10*c),(q,y+10*c)],DS.THIN,col,A_*(.9 if q>=xm-2 else .5)); put(v,L[j],q,y+58,38,col,'c','s',A_*c*(.85 if q>=xm-2 else .45)*(1-near*.0))
