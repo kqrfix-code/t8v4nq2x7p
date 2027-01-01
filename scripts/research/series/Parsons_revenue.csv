@@ -1,0 +1,10 @@
+# source: companiesmarketcap (SEC filings)
+# url: https://companiesmarketcap.com/parsons/revenue/
+x,value
+2019,3.95
+2020,3.91
+2021,3.66
+2022,4.19
+2023,5.44
+2024,6.75
+2025,6.36
