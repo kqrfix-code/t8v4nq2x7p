@@ -122,9 +122,11 @@ jobs:
         with:
           name: audio-master
           path: scripts
-      - name: "Setup ffmpeg only (no engine compile — assemble machine need not be AVX-512)"
+      - name: "Setup ffmpeg + numpy on this AVX-512 machine (no engine compile needed)"
         working-directory: scripts
-        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          python3 -c "import numpy" 2>/dev/null || pip install --break-system-packages -q numpy
       - name: "6) Finish + QC + thumbnail"
         working-directory: scripts
         run: |
