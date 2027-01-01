@@ -199,14 +199,20 @@ def build():
 chapter(A(1) - .1, 1); chapter(A(8) - .1, 2); chapter(A(69) - .1, 3)
 chapter(A(129) - .1, 4); chapter(A(203) - .1, 5)
 def _bay(t, a, b, name, eye=(0, 1.12, 3.35), at=(0, .72, -.15)):
-    k = eio(t, a, b); return bv(name, *lerp3(eye, (eye[0] * .72, eye[1] * .94, eye[2] * .82), k), *at, 36)
+    # Owner order 2027-01-01: FLAT frontal is the origin style. Camera faces the
+    # stage straight-on, centred on the hero (no side/off-centre focal, no deep
+    # perspective push). Only a tiny centred breathing drift, never a push-in.
+    ex, ey, ez = 0., max(eye[1], 1.02), max(eye[2], 3.35)
+    k = eio(t, a, b); drift = .015 * math.sin(t * .7)
+    return bv(name, drift, ey, ez, 0., at[1], at[2], 36)
 def _street(t, a, b):
-    k = eio(t, a, b); return cam('street', lerp3((-2.6, 1.9, 6.4), (-1.8, 1.7, 5.8), k), (.1, .75, .1), 36, dof=6)
+    # Flat frontal, centred: hero (truck/street) in the middle of frame, no side focal.
+    return cam('street', (0., 1.55, 6.2), (0., .85, .1), 36, dof=6)
 def _crane(v, t, x, y, z, ry):
     v.add(D['crane1'], T(x, y, z) @ RY(ry) @ RZ(.015 * math.sin(t * .9)) @ S(1.0))
 @shot(-PRE, A(3) - .25, 'cut')
 def s01(t):
-    v = usa.view(-98, 39, lerp(3.6, 3.2, eio(t, -PRE, A(3))), 0, 80, 36)
+    v = usa.view(-98, 39, 3.3, 0, 80, 36)
     usa.dots(v, t, A(1), Z(2), [NYC, (-87.63, 41.88), (-118.24, 34.05), HOU, (-75.17, 39.95), (-122.42, 37.77)], col=TURQ, r=3.4)
     say(v, t, 1, ['قبل أن تستيقظ أمريكا، تُفتح *الحنفية*'], 1800, 220, b=Z(1) + .5, size=66)
     say(v, t, 2, ['يخرج الماء في الحال. *نظيفًا وباردًا*'], 1800, 340, size=62)
@@ -518,7 +524,7 @@ def s40(t):
     return v
 @shot(A(233) - .25, A(246) - .25, 'push', .5)
 def s41(t):
-    v = usa.view(-98, 39, lerp(3.2, 2.9, eio(t, A(233), A(245))), 0, 80, 36)
+    v = usa.view(-98, 39, 3.1, 0, 80, 36)
     usa.dots(v, t, A(233), Z(245), [NYC, OMA, HOU, DAL, PHX, (-87.63, 41.88), (-122.42, 37.77), BATH], col=TURQ, r=3.2)
     say(v, t, 233, ['لكن الشبكة لا تتوقف. لأن من يديرها *لا ينام*'], 1800, 240, b=Z(233) + .4, size=60)
     say(v, t, 240, ['بفضل الله، تعود *الحنفية* كل صباح'], 1800, 380, b=Z(240) + .4, size=62)
@@ -543,7 +549,7 @@ def s43(t):
     say(v, t, 260, ['إن أعجبك الفيلم فضع *لايك واشترك* في القناة'], 1800, 640, size=64)
     return v
 def thumb(t):
-    v = cam('street', (-2.2, 1.8, 6.0), (.2, .8, .3), 36, exposure=1.3)
+    v = cam('street', (0., 1.55, 6.2), (0., .85, .1), 36, exposure=1.3)
     obj(v, 'truck', .8, 0, 2.0, ry=-.15, s=2.0)
     scrim(v, 'r', .62, .6)
     put(v, 'من يدير شبكات أمريكا', 1820, 300, 170, halo=.8, wt='k')
