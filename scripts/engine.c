@@ -280,7 +280,7 @@ AI void toon_core(Frag*F,int n,const Cam*C,const FP*P,const int TEXD){
     float il=1.f/sqrtf(nx*nx+ny*ny+nz*nz+1e-12f);nx*=il;ny*=il;nz*=il;
     float il_=.3f*ir+.5f*ig+.2f*ib;float s_=mLit[m];const float keep=mSpec[m]>0.f?1.f:0.f,ir0=ir,ig0=ig,ib0=ib;
     int hx=(int)(x*.5f),hy=(int)(y*.5f);unsigned hh=(unsigned)hx*374761393u+(unsigned)hy*668265263u;hh=(hh^(hh>>13))*1274126177u;float rn=(float)((hh>>8)&65535u)*(1.f/65535.f)-.5f; /* the edge of the light breaks into grains, like a silk-screen print */
-    float l_=TL[0]+TL[1]*stp(il_+rn*.16f*TL[3],.17f,.02f)+TL[2]*stp(il_+rn*.34f*TL[3],.50f,.03f);float iq=1.f/(il_+.02f);
+    float l_=TL[0]+TL[1]*stp(il_+rn*.02f*TL[3],.17f,.02f)+TL[2]*stp(il_+rn*.03f*TL[3],.50f,.03f);float iq=1.f/(il_+.02f);
     float r1=l_*(ir+.02f)*iq,g1_=l_*(ig+.02f)*iq,b1_=l_*(ib+.02f)*iq;r1=r1>1.5f?1.5f:r1;g1_=g1_>1.5f?1.5f:g1_;b1_=b1_>1.5f?1.5f:b1_;ir=r1*s_+1.f-s_;ig=g1_*s_+1.f-s_;ib=b1_*s_+1.f-s_;
     float mk_=il_*2.3f;mk_=mk_>.93f?.93f:mk_;ir+=(mk_*ir0*iq-ir)*keep;ig+=(mk_*ig0*iq-ig)*keep;ib+=(mk_*ib0*iq-ib)*keep;
     {float zn=1.f-stp(il_,.50f,.10f);float hk=1.f-TL[4]*s_*zn*(1.f-keep)*hatchf(px,py,pz,w,C->fx);ir*=hk;ig*=hk;ib*=hk;}

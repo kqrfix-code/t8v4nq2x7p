@@ -48,12 +48,12 @@ def draw(kind,base='#B8BEC4',n=1024,seed=1,accent=None,scale=1.):
         st=(np.minimum(a,b)<.05)&((((X+Y)*26).astype(int)%2)==0); im[st]=im[st]*1.18
     elif kind=='planks':
         m=max(3,int(6*scale)); s=n//m
-        for j in range(m): q=_noise(n,34,seed+j*3,5,.05,1.); o=r.randrange(n); y0,y1=j*s,min(n,(j+1)*s); im[y0:y1]*=(r.uniform(.78,1.08)*(.70+.48*np.roll(q,o,1)[y0:y1]))[...,None]; im[y0:y0+3]*=.38; x=r.randrange(n); im[y0:y1,x:x+3]*=.45; [cv2.circle(im,((x+d)%n,y),4,tuple(float(c)*.35 for c in _c(base)),-1,cv2.LINE_AA) for d in (-14,18) for y in (y0+s//4,y1-s//4)]
+        for j in range(m): q=_noise(n,34,seed+j*3,5,.05,1.); o=r.randrange(n); y0,y1=j*s,min(n,(j+1)*s); im[y0:y1]*=(r.uniform(.78,1.08)*(.70+.48*np.roll(q,o,1)[y0:y1]))[...,None]; im[y0:y0+2]*=.60; x=r.randrange(n); im[y0:y1,x:x+2]*=.65; [cv2.circle(im,((x+d)%n,y),4,tuple(float(c)*.35 for c in _c(base)),-1,cv2.LINE_AA) for d in (-14,18) for y in (y0+s//4,y1-s//4)]
     elif kind=='sand': q=_noise(n,150,seed,3,.5,1.4); w=np.sin((np.linspace(0,2*np.pi*26,n)[:,None]+q*9)); im*=_emboss(cv2.GaussianBlur((w*.5+.5).astype(np.float32),(0,0),1.5),.5)[...,None]; im*=(.88+.2*f)[...,None]; im*=(.95+.10*g.rand(n,n))[...,None].astype(np.float32)
-    elif kind=='concrete': im*=(.84+.24*f)[...,None]*(.93+.12*g.rand(n,n))[...,None].astype(np.float32); p=_noise(n,18,seed+5,2); im*=(1-.35*(p>.86))[...,None]; [cv2.line(im,(0,q),(n,q),tuple(float(c)*.55 for c in _c(base)),3) for q in range(0,n,n//2)]; [cv2.line(im,(q,0),(q,n),tuple(float(c)*.55 for c in _c(base)),3) for q in range(0,n,n//2)]
-    elif kind=='plaster': im*=(.93+.10*f)[...,None]*(.975+.05*g.rand(n,n))[...,None].astype(np.float32)
+    elif kind=='concrete': im*=(.90+.14*f)[...,None]*(.97+.05*g.rand(n,n))[...,None].astype(np.float32); p=_noise(n,18,seed+5,2); im*=(1-.18*(p>.86))[...,None]; [cv2.line(im,(0,q),(n,q),tuple(float(c)*.55 for c in _c(base)),3) for q in range(0,n,n//2)]; [cv2.line(im,(q,0),(q,n),tuple(float(c)*.55 for c in _c(base)),3) for q in range(0,n,n//2)]
+    elif kind=='plaster': im*=(.96+.06*f)[...,None]*(.99+.02*g.rand(n,n))[...,None].astype(np.float32)
     elif kind=='leather': q=_noise(n,16,seed,3); im*=_emboss(q,1.1)[...,None]*(.86+.2*f)[...,None]
-    elif kind=='felt': im*=(.86+.24*cv2.GaussianBlur(g.rand(n,n).astype(np.float32),(0,0),1.)+.08*f)[...,None]
+    elif kind=='felt': im*=(.92+.12*cv2.GaussianBlur(g.rand(n,n).astype(np.float32),(0,0),1.)+.05*f)[...,None]
     elif kind=='cork': q=_noise(n,14,seed,2); im*=(.72+.5*q)[...,None]
     elif kind=='grid':
         for s_,k in ((n//32,.90),(n//8,.74)):
