@@ -511,10 +511,10 @@ static const float*bkP;static const int*bkT;static int bkn;
 EX void bvh_build(int nt,const float*P,const int*T,const uint8_t*cast){
   if(BN){free(BN);free(BI);free(BT);free(BC);free(bLo);free(bHi);}BN=malloc(sizeof(Node)*(2*nt+4));BI=malloc(4*(nt+1));BT=malloc(36*(nt+1));BC=malloc(12*(nt+1));bLo=malloc(12*(nt+1));bHi=malloc(12*(nt+1));
   int n=0;bkP=P;bkT=T;bkn=nt;for(int t=0;t<nt;t++){const float*a=P+3*T[3*t],*b=P+3*T[3*t+1],*c=P+3*T[3*t+2];for(int k=0;k<3;k++){BT[9*t+k]=a[k];BT[9*t+3+k]=b[k]-a[k];BT[9*t+6+k]=c[k]-a[k];bLo[3*t+k]=minf(a[k],minf(b[k],c[k]))-1e-5f;bHi[3*t+k]=maxf(a[k],maxf(b[k],c[k]))+1e-5f;BC[3*t+k]=(bLo[3*t+k]+bHi[3*t+k])*.5f;}if(cast[t])BI[n++]=t;}
-  nbn=1;BN[0].f=0;BN[0].n=n;BN[0].l=BN[0].r=0;bfit(&BN[0]);if(n)bsplit(0);}
+  nbn=1;BN[0].f=0;BN[0].n=n;BN[0].l=BN[0].r=0;bfit(&BN[0]);if(n)bsplit(0);else{BN[0].n=-1;BN[0].l=BN[0].r=-1;}}
 static int hit(const float*o,const float*d,float tmax,int any,float*th,float*uu,float*vv,int*bf){
   float id[3];for(int k=0;k<3;k++)id[k]=1.f/(fabsf(d[k])<1e-9f?(d[k]<0?-1e-9f:1e-9f):d[k]);int st[96],sp=0,best=-1;st[sp++]=0;
-  while(sp){Node*n=&BN[st[--sp]];float t0=1e-4f,t1=tmax;for(int k=0;k<3;k++){float a=(n->lo[k]-o[k])*id[k],b=(n->hi[k]-o[k])*id[k];float mi=minf(a,b),ma=maxf(a,b);t0=maxf(t0,mi);t1=minf(t1,ma);}if(t0>t1)continue;
+  while(sp){Node*n=&BN[st[--sp]];if(n->n<0)continue;float t0=1e-4f,t1=tmax;for(int k=0;k<3;k++){float a=(n->lo[k]-o[k])*id[k],b=(n->hi[k]-o[k])*id[k];float mi=minf(a,b),ma=maxf(a,b);t0=maxf(t0,mi);t1=minf(t1,ma);}if(t0>t1)continue;
     if(n->n){for(int i=n->f;i<n->f+n->n;i++){int t=BI[i];const float*q=BT+9*t,*e1=q+3,*e2=q+6;float px=d[1]*e2[2]-d[2]*e2[1],py=d[2]*e2[0]-d[0]*e2[2],pz=d[0]*e2[1]-d[1]*e2[0];float det=e1[0]*px+e1[1]*py+e1[2]*pz;if(fabsf(det)<1e-14f)continue;float inv=1/det;float s[3]={o[0]-q[0],o[1]-q[1],o[2]-q[2]};float u=(s[0]*px+s[1]*py+s[2]*pz)*inv;if(u<0||u>1)continue;float qx=s[1]*e1[2]-s[2]*e1[1],qy=s[2]*e1[0]-s[0]*e1[2],qz=s[0]*e1[1]-s[1]*e1[0];float v=(d[0]*qx+d[1]*qy+d[2]*qz)*inv;if(v<0||u+v>1)continue;float tt=(e2[0]*qx+e2[1]*qy+e2[2]*qz)*inv;if(tt>1e-4f&&tt<tmax){if(any)return t;tmax=tt;best=t;*uu=u;*vv=v;*bf=det<0;}}}
     else{Node*a=&BN[n->l],*b=&BN[n->r];int ax=0;float m=0;for(int k=0;k<3;k++){float g=fabsf(a->lo[k]+a->hi[k]-b->lo[k]-b->hi[k]);if(g>m){m=g;ax=k;}}int af=(d[ax]>0)==((a->lo[ax]+a->hi[ax])<(b->lo[ax]+b->hi[ax]));if(af){st[sp++]=n->r;st[sp++]=n->l;}else{st[sp++]=n->l;st[sp++]=n->r;}}}
   *th=tmax;return best;}
