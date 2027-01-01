@@ -66,7 +66,11 @@ def box(v,x,y,w,h,col,a=1.,r=0):
     r=min(r,w/2,h/2); shape(v,[(x,y),(x+w,y),(x+w,y+h),(x,y+h)] if r<=0 else [(cx+r*math.cos(q),cy+r*math.sin(q)) for cx,cy,s in ((x+w-r,y+r,-90),(x+w-r,y+h-r,0),(x+r,y+h-r,90),(x+r,y+r,180)) for q in np.radians(np.linspace(s,s+90,7))],col,a)
 def dot(v,x,y,r,col,a=1.,ring=0): P=[(x+r*math.cos(q),y+r*math.sin(q)) for q in np.linspace(0,2*math.pi,49)]; line(v,P,ring,col,a,0) if ring else shape(v,P,col,a)
 def part(P,k): # the first k (0..1) of a path
-    P=np.asarray(P,float); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; q=clamp(k)*L[-1]; n=int(np.searchsorted(L,q)); return np.vstack([P[:max(1,n)],[np.interp(q,L,P[:,j]) for j in range(P.shape[1])]])
+    P=np.asarray(P,float)
+    if len(P)<2: return P
+    L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]
+    if L[-1]<=1e-9: return P[:1]
+    q=clamp(k)*L[-1]; n=int(np.searchsorted(L,q)); return np.vstack([P[:max(1,n)],[np.interp(q,L,P[:,j]) for j in range(P.shape[1])]])
 def on(v,p): # world point -> picture point (or None behind the lens)
     x,y,z=v.project(p); k=1080/core.H; return (x*k,y*k) if z>.02 else None
 def focus(v,t,a,b,k=.62,blur=16,col=INK,din=.5): # the picture softens and steps back
