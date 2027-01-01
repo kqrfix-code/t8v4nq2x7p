@@ -18,11 +18,21 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 40
       matrix:
         machine: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/ms-playwright
+            ~/.cache/arabic-motion
+            /usr/lib/llvm-*
+          key: film-deps-v1-${{ runner.os }}
+          restore-keys: |
+            film-deps-v1-
       - name: "0) AVX-512 gate"
         run: |
           grep -m1 "model name" /proc/cpuinfo || true
@@ -35,7 +45,7 @@ jobs:
         run: |
           if [ -f ../research/story.csv ]; then python3 story.py build || true; fi
           if [ -f in/text.txt ]; then python3 story.py time in/text.txt || true; fi
-          if [ -f in/voice.mp3 ] || [ -f in/voice.wav ]; then python3 align.py; else echo "no voice"; exit 1; fi
+          if [ -s in/words.json ] && [ -f in/voice.srt ] && [ -f script.txt ]; then echo "timing cached — skipping align"; elif [ -f in/voice.mp3 ] || [ -f in/voice.wav ]; then python3 align.py; else echo "no voice"; exit 1; fi
           ls -lh in/ script.txt
       - name: "4b) Textures"
         working-directory: scripts

@@ -201,7 +201,7 @@ chapter(A(129) - .1, 4); chapter(A(203) - .1, 5)
 def _bay(t, a, b, name, eye=(0, 1.12, 3.35), at=(0, .72, -.15)):
     k = eio(t, a, b); return bv(name, *lerp3(eye, (eye[0] * .72, eye[1] * .94, eye[2] * .82), k), *at, 36)
 def _street(t, a, b):
-    k = eio(t, a, b); return cam('street', lerp3((-1.7, 1.55, 4.7), (-.7, 1.3, 4.0), k), (.1, .8, .1), 36, dof=6)
+    k = eio(t, a, b); return cam('street', lerp3((-2.6, 1.9, 6.4), (-1.8, 1.7, 5.8), k), (.1, .75, .1), 36, dof=6)
 def _crane(v, t, x, y, z, ry):
     v.add(D['crane1'], T(x, y, z) @ RY(ry) @ RZ(.015 * math.sin(t * .9)) @ S(1.0))
 @shot(-PRE, A(3) - .25, 'cut')
@@ -543,7 +543,7 @@ def s43(t):
     say(v, t, 260, ['إن أعجبك الفيلم فضع *لايك واشترك* في القناة'], 1800, 640, size=64)
     return v
 def thumb(t):
-    v = cam('street', (-1.5, 1.35, 4.3), (.2, .85, .3), 36, exposure=1.3)
+    v = cam('street', (-2.2, 1.8, 6.0), (.2, .8, .3), 36, exposure=1.3)
     obj(v, 'truck', .8, 0, 2.0, ry=-.15, s=2.0)
     scrim(v, 'r', .62, .6)
     put(v, 'من يدير شبكات أمريكا', 1820, 300, 170, halo=.8, wt='k')

@@ -30,7 +30,8 @@ def city_mats():
     for n,c in (('aw_green','#4C7350'),('aw_terra','#B8643F'),('aw_leaf','#6E8E45'),('aw_rose','#C0776E'),('aw_red','#A23B2B'),('aw_navy','#2F4866')): SF.skin(n,'felt',c,seed=5,rough=5,f0=.02)
     SF.skin('pave','tiles','#A8957A',seed=8,scale=1.6,rough=5,f0=.02); SF.skin('asph','felt','#3A3A3C',seed=8,rough=3,f0=.04); SF.skin('grass','felt','#5E7440',seed=2,rough=5,f0=.02); SF.skin('bark','planks','#5C4430',seed=3,rough=5,f0=.02); SF.skin('oak','planks','#7F5D3C',seed=2,scale=.8,rough=4,f0=.03)
     mat('win_w','#3A2A14',em='#FFD49A',emk=.80,lit=.5,rough=5,f0=.02); mat('win_d','#1E2A33',rough=1,f0=.10); mat('leaf_a','#5F7E3C',rough=4,f0=.03,two=1); mat('leaf_b','#7C9448',rough=4,f0=.03,two=1); mat('leaf_c','#48663A',rough=4,f0=.03,two=1); mat('dough','#D9A45C',rough=5,f0=.02); mat('sauce','#B23F26',rough=3); mat('chalk','#F1E8D6',rough=5,f0=.02); mat('canopy','#F1EBDD',rough=3,f0=.04)
-    for i,c in enumerate(('#A85B45','#C8A46C','#5E7F76','#D8C49B','#7F8F63','#B9764F')): SF.skin(f'house{i}','plaster' if i%2 else 'tiles',c,seed=4+i,scale=1.5,rough=5,f0=.02)
+    for _ln in ('leaf_a','leaf_b','leaf_c'): CAST[MATS[_ln]] = False
+    for i,c in enumerate(('#2E8BC7','#FFC53D','#12B5A5','#F2EAD8','#3ECF6E','#7FB6D9')): SF.skin(f'house{i}','plaster' if i%2 else 'tiles',c,seed=4+i,scale=1.5,rough=5,f0=.02)
 def g_tree(h=1.25,seed=0): # a slim street tree: real trunk, branches, some hundred leaves
     r=np.random.RandomState(seed); m=MATS; g=[tube([(0,0,0),(.012,h*.28,.006),(-.006,h*.55,0),(0,h*.78,.01)],[.026,.020,.015,.007],9).mat(m['bark'])]; C=[]
     for i in range(9): a=i*2.4+r.uniform(-.3,.3); y=h*r.uniform(.46,.70); L=h*r.uniform(.14,.26); e=(math.sin(a)*L,y+L*.75,math.cos(a)*L); C.append(e); g+=[tube([(0,y,0),(e[0]*.5,y+L*.45,e[2]*.5),e],[.009,.006,.003],6).mat(m['bark'])]
