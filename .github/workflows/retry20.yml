@@ -1,0 +1,76 @@
+name: Retry20 AVX-512 Race
+"on":
+  workflow_dispatch:
+    inputs:
+      shot:
+        description: "Shot index to render (0, 21, or 61)"
+        type: string
+        default: "0"
+      attempts:
+        description: "Number of parallel machines racing for this shot"
+        type: string
+        default: "20"
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        machine: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v4
+      - name: "0) AVX-512 gate"
+        run: |
+          grep -m1 "model name" /proc/cpuinfo || true
+          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F YES"; else echo "AVX512F NO"; exit 1; fi
+      - name: "1) Setup engine"
+        working-directory: scripts
+        run: bash setup.sh
+      - name: "2) Story + alignment"
+        working-directory: scripts
+        run: |
+          if [ -f ../research/story.csv ]; then python3 story.py build || true; fi
+          if [ -f in/text.txt ]; then python3 story.py time in/text.txt || true; fi
+          if [ -f in/voice.mp3 ] || [ -f in/voice.wav ]; then python3 align.py; else echo "no voice"; exit 1; fi
+          ls -lh in/ script.txt
+      - name: "4b) Textures"
+        working-directory: scripts
+        run: |
+          python3 -m playwright install --with-deps chromium
+          python3 labels.py
+          echo "textures: $(ls tex/*.png 2>/dev/null | wc -l)"
+      - name: "4c) Sounds — shot 0 only"
+        if: inputs.shot == '0'
+        working-directory: scripts
+        run: |
+          GRAIN=2 python3 sounds.py
+          test -f audio/master.wav && echo "master.wav OK" || { echo "master.wav MISSING"; exit 1; }
+      - name: "5) Render the shot"
+        working-directory: scripts
+        run: |
+          SHOT="${{ inputs.shot }}"
+          python3 render.py list | tee /tmp/list.txt
+          echo "Rendering shot $SHOT on machine ${{ matrix.machine }}"
+          TH=0 GRAIN=2 python3 render.py $SHOT
+          ls -lh out/seg/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ inputs.shot }}-race${{ matrix.machine }}
+          path: scripts/out/seg/**
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: inputs.shot == '0'
+        with:
+          name: audio-master-race${{ matrix.machine }}
+          path: |
+            scripts/audio/master.wav
+            scripts/in/words.json
+            scripts/in/voice.srt
+            scripts/script.txt
+          retention-days: 7
+          if-no-files-found: warn
