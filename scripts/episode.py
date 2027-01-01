@@ -251,8 +251,8 @@ def s37(t):
 @shot(A(42) - .25, A(44) - .25, 'push', .5)
 def s38(t):
     v = asia.view(75, 30, 3.4, 0, 78, 36)
-    asia.spot(v, t, A(42), (74.5, 35.2), r=8)
-    asia.spot(v, t, A(42), (76.0, 34.8), r=8)
+    asia.spot(v, t, A(42), 74.5, 35.2, r=8)
+    asia.spot(v, t, A(42), 76.0, 34.8, r=8)
     money(v, t, A(42), Z(42), 101, 1800, 300, 170, unit='مليون دولار', cur='$', out=Z(43))
     source(v, t, A(42), A(44), SRC); return v
 @shot(A(44) - .25, A(45) - .25, 'whip', .45)
