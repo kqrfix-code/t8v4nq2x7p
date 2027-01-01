@@ -69,22 +69,9 @@ jobs:
             if [ "${{ matrix.shard }}" = "0" ]; then python3 render.py 0; else echo "smoke: other shards idle"; fi
           else
             python3 render.py list > /tmp/shots.txt
-            RANGE=$(SHARD=${{ matrix.shard }} python3 - <<'PYEOF'
-            import sys,os
-            rows=[]
-            for ln in open('/tmp/shots.txt',encoding='utf-8'):
-                q=ln.split()
-                if len(q)>=5 and q[0].isdigit(): rows.append((int(q[0]),int(q[4])))
-            NS=128; bins=[[] for _ in range(NS)]; load=[0]*NS
-            for i,f in sorted(rows,key=lambda z:-z[1]):
-                k=min(range(NS),key=lambda j:load[j]); bins[k].append(i); load[k]+=f
-            s=int(os.environ['SHARD'])
-            print(' '.join(str(i) for i in sorted(bins[s])))
-            print(f'shard {s}: shots {sorted(bins[s])} frames {load[s]}',file=sys.stderr)
-            PYEOF
-            )
+            RANGE=$(SHARD=${{ matrix.shard }} NSHARDS=128 python3 shard_range.py < /tmp/shots.txt)
             echo "shard ${{ matrix.shard }} renders: $RANGE"
-            TH=0 GRAIN=2 python3 render.py $RANGE
+            if [ -z "$RANGE" ]; then echo "empty shard ${{ matrix.shard }} (more shards than shots) — nothing to render"; else TH=0 GRAIN=2 python3 render.py $RANGE; fi
           fi
           ls -lh out/seg/
       - uses: actions/upload-artifact@v4
