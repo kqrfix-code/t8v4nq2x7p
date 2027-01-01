@@ -92,7 +92,7 @@ def digits(v,n,cx,cy,scale=1.,alpha=1.):
     s=f'{int(n):,}'; ws=[(52 if c==',' else 116)*scale for c in s]; x=cx-sum(ws)/2
     for c,w in zip(s,ws): v.ov.append(('dg'+('c' if c==',' else c),x+w/2,cy,dict(scale=scale,alpha=alpha))); x+=w
 # ---------------------------------------------------------------- actors and objects
-def shadow(v,x,z,r,a=.6,gy=0.,rz=None): v.add(D['fquad'],T(x,gy+.004,z)@S(r*2.7,1,(rz or r)*2.7),alpha=clamp(a),layer=1)
+def shadow(v,x,z,r,a=.6,gy=0.,rz=None): return None  # owner order 2027-01-01: shadows deleted everywhere (they showed as dots)
 def angd(a,b): return (b-a+math.pi)%(2*math.pi)-math.pi
 def look(t,a,b,amp=.4,f=.55): return amp*math.sin((t-a)*2*math.pi*f)*bump(t,a,a+.3,b-.3,b)
 def tub(v,label,x,y,z,ry=0.,s=1.7,sh=.7,gy=None,tilt=0.,roll=0.,alpha=1.,tint=(1,1,1),em=(0,0,0),sy=1.,layer=0): # label = texture name made with wraplabel()

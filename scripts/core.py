@@ -248,7 +248,7 @@ _nmesh = [0]
 class Dyn:
     def __init__(s, geo, mats, ground=False, ao=True, rays=96, key=None, rmax=1e3, aop=1.):
         s.pc = np.append((geo.P.min(0)+geo.P.max(0))/2, 1.); s.id = _nmesh[0]; _nmesh[0] += 1; s.mats = list(mats)+[0]*(8-len(mats)); s.geo = geo; s.aop = aop; A = np.ones(len(geo.P), F32)
-        if ao:
+        if False:  # owner order 2027-01-01: shadows/AO deleted everywhere
             hk = hashlib.md5(geo.P.tobytes()+geo.T.tobytes()+bytes([ground, rays])).hexdigest()[:16]; f = f'{HERE}/cache/ao_{hk}.npy'
             if os.path.exists(f): A = np.load(f)
             else:
@@ -278,7 +278,7 @@ class Set:
         P, N = np.ascontiguousarray(geo.P), np.ascontiguousarray(geo.N); tt = np.ascontiguousarray(geo.T); nt = len(tt)
         L = np.array([l.a for l in lights], F32).reshape(-1, 14); sk = sky_ if sky_ is not None else sky('#000000', '#000000', '#000000')
         um = np.unique(geo.M); mx = int(um.max())+1; al = np.zeros((mx, 3), F32); em = np.zeros((mx, 3), F32); ca = np.zeros(mx, np.uint8)
-        for m in um: al[m] = ALB[m]; em[m] = EMI[m]; ca[m] = CAST[m]
+        for m in um: al[m] = ALB[m]; em[m] = EMI[m]; ca[m] = 0  # owner order 2027-01-01: baked shadows deleted (they showed as dots)
         vc = geo.C[tt].mean(1); alb = np.ascontiguousarray((al[geo.M]*vc).astype(F32)); emi = np.ascontiguousarray(np.c_[em[geo.M], np.zeros(nt)].astype(F32)); cast = np.ascontiguousarray(ca[geo.M])
         h = hashlib.md5(); [h.update(x.tobytes()) for x in (P, N, tt, alb, emi, cast, L, sk)]; h.update(repr((G, box, res, envpos, nh, ns, passes, envgain)+((tuple(map(repr, local)),) if local else ())).encode()); f = f'{HERE}/cache/set_{name}_{h.hexdigest()[:12]}.npz'
         if os.path.exists(f): z = np.load(f); s.I, s.pr, s.env = z['I'], z['pr'], z['env']; s.lp = [z[f'lp{i}'] for i in range(len(local))]

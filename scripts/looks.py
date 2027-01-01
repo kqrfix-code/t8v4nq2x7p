@@ -30,19 +30,13 @@ def lookcam(name,look,eye,at,fov=36,haze=0.,hz=5.,**k):
 # ---- hard light
 def _cut(v,P,dim,warm,stripe=(0,0,0,1,0),zmax=60.,soft=.012,hatch=None): v.cuts.append((np.ascontiguousarray(np.array(P,F32)),np.array(stripe,F32),np.array([*dim,*warm,zmax,soft,getattr(v,'hatch',0.)*.8 if hatch is None else hatch],F32)))
 def sun_cut(v,p,n,dim=(.24,.27,.38),warm=(1.06,1.03,.94),more=(),**k): # one great diagonal: the side that n points to is in the sun. more: other (p,n) planes that also bound it
-    P=[]
-    for p_,n_ in ((p,n),)+tuple(more): n_=np.array(n_,float); n_/=np.linalg.norm(n_); P.append([*n_,float(n_@np.array(p_,float))])
-    _cut(v,P,dim,warm,**k)
+    return None  # owner order 2027-01-01: shadows deleted everywhere
 def window_light(v,c,u,w,d,dim=(.20,.22,.30),warm=(1.25,1.05,.85),blind=0.,duty=.55,**k): # sun through a window: c its centre, u,w half sizes as vectors, d the way the light travels. blind: distance between slats, 0 = none
-    c,u,w,d=(np.array(q,float) for q in(c,u,w,d)); P=[]
-    for a,b in((u,w),(-u,w),(w,u),(-w,u)): n=np.cross(b,d); n/=np.linalg.norm(n); n=n if n@a<0 else -n; P.append([*n,float(n@(c+a))])
-    st=(0,0,0,1,0)
-    if blind: n=np.cross(u,d); n/=np.linalg.norm(n); st=(*n,blind*abs(n@(w/np.linalg.norm(w))),duty)
-    _cut(v,P,dim,warm,st,**k)
+    return None  # owner order 2027-01-01: shadows deleted everywhere
 def lamp_cone(v,lamp,at,deg=32,dim=(.30,.34,.46),warm=(1.10,1.04,.90),k=1.): # a street lamp or a hanging shade: everything outside its cone is night
-    a=np.array(lamp,float); d=np.array(at,float)-a; d/=np.linalg.norm(d); q=math.cos(math.radians(deg)); v.spotl=(np.array([*a,*d,q,.004,k,*dim,*warm],np.float32),np.zeros((3,2),np.float32),0.)
+    return None  # owner order 2027-01-01: shadows deleted everywhere
 def cast(g,d=(1.,-.55,.35),y=.004,k='shade'): # the exact shadow of a thing on flat ground
-    q=g.copy(); h=np.maximum(g.P[:,1]-y,0); q.P=np.stack([g.P[:,0]-d[0]/d[1]*h,np.full(len(h),y),g.P[:,2]-d[2]/d[1]*h],-1).astype(F32); q.N=np.tile(np.array([0,1,0],F32),(len(h),1)); return q.mat(G(k))
+    return None  # owner order 2027-01-01: shadows deleted everywhere
 # ---- shapes these pictures live on
 _BF=[((1,0,0),(0,1,0),(0,0,1)),((-1,0,0),(0,1,0),(0,0,-1)),((0,1,0),(1,0,0),(0,0,1)),((0,-1,0),(1,0,0),(0,0,-1)),((0,0,1),(1,0,0),(0,1,0)),((0,0,-1),(1,0,0),(0,-1,0))]
 def slab(w,h,d,k,b=0.): # a plain box: 12 triangles. These pictures have no soft edges, so none are paid for
@@ -120,7 +114,6 @@ def walkers(name,h=.62,k='black',n=12,**kw): # n steps of a walk as models: v.ad
 def walk(name,t,speed=1.05,n=12): return f'{name}{int(t*speed*n)%n}'   # one full stride per 1/speed seconds: move it .40*h*... see step_len
 def step_len(h): return .92*h   # metres walked in one full stride; x = x0 + t*speed*step_len(h) keeps the feet from sliding
 def shade_of(v,name,M,d=(1.,-.55,.35),y=.006,k='shade',look=None): # the flat shadow of a moving model. d: the way the light travels
-    if look: MOOD[0]=look
-    F=np.array([[1,-d[0]/d[1],0,0],[0,0,0,y],[0,-d[2]/d[1],1,0],[0,0,0,1.]]); v.add(D[name],F@M,[G(k)]*8); MOOD[0]=''
+    return None  # owner order 2027-01-01: shadows deleted everywhere
 def flatworld(name,parts,L,amb=.5,box=((-3,.05,-3),(3,2.6,3))): # a place for flat pictures: direct light only, no bounces. Ready in seconds instead of minutes
     return Set(name,parts,L,sky('#8890A0','#8890A0','#808080',amb),box=box,res=(2,2,2),envpos=(0,1,1.5),nh=24,ns=4,passes=0)
