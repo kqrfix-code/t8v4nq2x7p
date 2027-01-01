@@ -22,6 +22,10 @@ jobs:
       matrix:
         machine: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
     steps:
+      - name: "0) BEST ONLY gate FIRST — EPYC 9V45 + AVX512F قبل أي تنزيل (رفض خلال ثوانٍ)"
+        run: |
+          grep -m1 "model name" /proc/cpuinfo || true
+          if grep -q "EPYC 9V45" /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then echo "BEST ONLY: AMD EPYC 9V45 + AVX512F YES"; else echo "REJECTED — only AMD EPYC 9V45 with AVX-512 (owner order)"; exit 1; fi
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
@@ -32,10 +36,6 @@ jobs:
           key: film-deps-v1-${{ runner.os }}
           restore-keys: |
             film-deps-v1-
-      - name: "0) AVX-512 gate"
-        run: |
-          grep -m1 "model name" /proc/cpuinfo || true
-          if grep -q "EPYC 9V45" /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then echo "BEST ONLY: AMD EPYC 9V45 + AVX512F YES"; else echo "REJECTED — only AMD EPYC 9V45 with AVX-512 (owner order)"; exit 1; fi
       - name: "1) Setup engine"
         working-directory: scripts
         run: bash setup.sh
