@@ -13,9 +13,10 @@ def ip(a):
 def bp(a): return a.ctypes.data_as(ct.POINTER(ct.c_uint8))
 lib.eng_gfx(1); lib.eng_texmark.restype = ct.c_size_t; lib.eng_texreset.argtypes = [ct.c_size_t]
 W, H = 1920, 1080
-def init(w=1920, h=1080, threads=2, maxv=1_600_000, maxt=2_400_000):
+def init(w=1920, h=1080, threads=0, maxv=1_600_000, maxt=2_400_000):
     global W, H
     W, H = w, h
+    threads = threads or (os.cpu_count() or 2)
     lib.eng_init(ci(w), ci(h), ci(maxv), ci(maxt)); lib.eng_threads(ci(threads))
 # ------------------------------------------------------------------ colour / maths
 def lin(c):
