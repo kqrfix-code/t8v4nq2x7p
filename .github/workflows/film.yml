@@ -1,5 +1,5 @@
 name: Miniature Motion Film AVX-512
-on:
+"on":
   workflow_dispatch:
     inputs:
       mode:
