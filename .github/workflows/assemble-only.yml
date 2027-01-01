@@ -49,7 +49,7 @@ jobs:
         working-directory: scripts
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
-          python3 -c "import numpy, cv2, PIL, scipy" 2>/dev/null || pip install --break-system-packages -q numpy scipy opencv-python-headless Pillow mapbox_earcut uharfbuzz fonttools soundfile shapely skia-python pyproj h5py pyshp
+          python3 -c "import numpy, cv2, PIL, scipy, skia, rembg, noise" 2>/dev/null || pip install --break-system-packages -q skia-python numpy pillow opencv-python-headless "rembg[cpu]" noise scipy mapbox_earcut uharfbuzz fonttools soundfile shapely pyproj h5py pyshp
           command -v clang >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq clang; }
           V=$(clang -dumpversion | cut -d. -f1); ls /usr/lib/llvm-$V/lib/libomp.so >/dev/null 2>&1 || { sudo apt-get update -qq || true; sudo apt-get install -y -qq libomp-$V-dev || sudo apt-get install -y -qq libomp-dev; }
           clang -O3 -march=native -mprefer-vector-width=512 -mno-gather -mno-scatter -ffast-math -fopenmp -shared -fPIC -fvisibility=hidden -o libeng.so engine.c -lm
