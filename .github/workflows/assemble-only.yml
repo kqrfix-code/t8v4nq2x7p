@@ -29,7 +29,7 @@ jobs:
       - name: "0) AVX-512 gate — التجميع أيضاً على جهاز AVX-512 (أمر المالك)"
         run: |
           grep -m1 "model name" /proc/cpuinfo || true
-          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F: YES"; else echo "AVX512F: NO — assemble must run on AVX-512 too"; exit 1; fi
+          if grep -q "EPYC 9V45" /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then echo "BEST ONLY: AMD EPYC 9V45 + AVX512F — APPROVED for assemble"; else echo "REJECTED — assemble only on AMD EPYC 9V45 with AVX-512 (owner order: الأفضل فقط)"; exit 1; fi
       - name: "Download rendered shots from source run"
         uses: actions/download-artifact@v4
         with:

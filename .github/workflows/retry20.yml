@@ -35,7 +35,7 @@ jobs:
       - name: "0) AVX-512 gate"
         run: |
           grep -m1 "model name" /proc/cpuinfo || true
-          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F YES"; else echo "AVX512F NO"; exit 1; fi
+          if grep -q "EPYC 9V45" /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then echo "BEST ONLY: AMD EPYC 9V45 + AVX512F YES"; else echo "REJECTED — only AMD EPYC 9V45 with AVX-512 (owner order)"; exit 1; fi
       - name: "1) Setup engine"
         working-directory: scripts
         run: bash setup.sh
