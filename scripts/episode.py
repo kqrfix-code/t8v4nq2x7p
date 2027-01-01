@@ -36,13 +36,13 @@ def _bn(t, a, b):
     k = eio(t, a, b); return cam('bench', lerp3((.6, 1.6, 1.9), (.25, 1.35, 1.7), k), (0, .68, .05), 36, dof=4)
 @shot(-PRE, A(2) - .25, 'cut')
 def s01(t):
-    v = arab.view(*RIY, lerp(3.4, 2.4, eio(t, -PRE, A(2))), 0, 80, 36)
+    v = arab.view(*RIY, lerp(3.4, 2.9, eio(t, -PRE, A(2))), 0, 80, 36)
     arab.border(v, t, A(1), Z(2) + .4, 'SAU', w=5)
     say(v, t, 1, ['في الأول من سبتمبر عام ألف وتسعمائة وأربعة وسبعين', 'صدر *مرسوم ملكي* رقم ثمانية وأربعين'], 1800, 200, b=Z(1) + .5, size=62)
     source(v, t, -PRE, Z(2) + .3, SRC); return v
 @shot(A(2) - .25, A(3) - .25, 'cut')
 def s02(t):
-    v = arab.view(*RIY, 2.4, 0, 80, 36)
+    v = arab.view(*RIY, 3.0, 0, 80, 36)
     arab.spot(v, t, A(2), *RIY, r=9)
     arab.name(v, t, A(2) + .2, Z(2) + .4, *RIY, 'الرياض', 'صندوق التنمية السعودي', dx=260, dy=-150, size=50)
     say(v, t, 2, ['وبهذا المرسوم وُلد *الصندوق السعودي للتنمية*'], 1800, 220, size=68)
@@ -151,49 +151,49 @@ def s20(t):
     return v
 @shot(A(24) - .25, A(25) - .25, 'iris', .6, c=(.5, .5))
 def s21(t):
-    v = africa.view(*MAS, 2.2, 0, 80, 36)
+    v = africa.view(*MAS, 2.9, 0, 80, 36)
     africa.spot(v, t, A(24), *MAS, r=9)
     africa.name(v, t, A(24) + .2, Z(24) + .4, *MAS, 'ليسوتو', 'سد ميتولونغ', dx=240, dy=-140, size=48)
     source(v, t, A(24), A(25), SRC); return v
 @shot(A(25) - .25, A(26) - .25, 'slab', .6)
 def s22(t):
-    v = africa.view(*MAS, 2.2, 0, 80, 36)
+    v = africa.view(*MAS, 2.9, 0, 80, 36)
     money(v, t, A(25), Z(25), 25, 1800, 320, 180, unit='مليون دولار', cur='$', out=Z(25) + .4)
     source(v, t, A(25), A(26), SRC); return v
 @shot(A(26) - .25, A(27) - .25, 'cut')
 def s23(t):
-    v = africa.view(*MAS, 2.2, 0, 80, 36)
+    v = africa.view(*MAS, 2.9, 0, 80, 36)
     africa.dots(v, t, A(26), Z(26), [(28.0, -29.4), (28.6, -29.9), (27.8, -29.2), (28.4, -30.2), (27.5, -29.6), (28.9, -29.7)], r=3.4)
     count(v, t, A(26), Z(26), 0, 280, 1800, 300, 190, 'ألف إنسان')
     source(v, t, A(26), A(27), SRC); return v
 @shot(A(27) - .25, A(28) - .25, 'cut')
 def s24(t):
-    v = africa.view(*MAS, 2.2, 0, 80, 36)
+    v = africa.view(*MAS, 2.9, 0, 80, 36)
     africa.route(v, t, A(27), Z(27), [MAS, (28.3, -29.6), (28.6, -30.0)], w=5)
     say(v, t, 27, ['مياه نقية تصل إلى *بيوتهم*'], 1800, 260, size=62)
     source(v, t, A(27), A(28), SRC); return v
 @shot(A(28) - .25, A(29) - .25, 'whip', .45)
 def s25(t):
-    v = africa.view(*KIG, 2.2, 0, 80, 36)
+    v = africa.view(*KIG, 2.9, 0, 80, 36)
     africa.spot(v, t, A(28), *KIG, r=9)
     africa.name(v, t, A(28) + .2, Z(28) + .4, *KIG, 'رواندا', 'مستشفى الملك فيصل', dx=240, dy=-140, size=48)
     source(v, t, A(28), A(29), SRC); return v
 @shot(A(29) - .25, A(30) - .25, 'cut')
 def s26(t):
-    v = africa.view(*KIG, 2.2, 0, 80, 36)
+    v = africa.view(*KIG, 2.9, 0, 80, 36)
     years(v, t, A(29), A(30), ['1986', '2025'], 0, 1, y=760, size=150)
     say(v, t, 29, ['هناك تقدم خدمات زرع الكلى منذ عام ألف وتسعمائة وستة وثمانين لأول مرة في تاريخ البلاد'], 1800, 240, size=52)
     source(v, t, A(29), A(30), SRC); return v
 @shot(A(30) - .25, A(31) - .25, 'whip', .45)
 def s27(t):
-    v = africa.view(*KAM, 2.2, 0, 80, 36)
+    v = africa.view(*KAM, 2.9, 0, 80, 36)
     africa.spot(v, t, A(30), *KAM, r=9)
     africa.name(v, t, A(30) + .2, Z(30) + .4, *KAM, 'أوغندا', 'معهد القلب', dx=240, dy=-140, size=48)
     stat(v, t, A(30), Z(30), '220', 'سريراً', 1800, 700, size=120)
     source(v, t, A(30), A(31), SRC); return v
 @shot(A(31) - .25, A(32) - .25, 'slab', .6)
 def s28(t):
-    v = africa.view(*KAM, 2.2, 0, 80, 36)
+    v = africa.view(*KAM, 2.9, 0, 80, 36)
     count(v, t, A(31), Z(31), 0, 62, 1800, 300, 190, 'ألف مريض كل عام')
     source(v, t, A(31), A(32), SRC); return v
 @shot(A(32) - .25, A(33) - .25, 'whip', .45)
@@ -226,26 +226,26 @@ def s33(t):
     source(v, t, A(37), A(38), SRC); return v
 @shot(A(38) - .25, A(39) - .25, 'iris', .6, c=(.5, .5))
 def s34(t):
-    v = asia.view(*BAS, 2.2, 0, 80, 36)
+    v = asia.view(*BAS, 2.9, 0, 80, 36)
     asia.spot(v, t, A(38), *BAS, r=9)
     asia.name(v, t, A(38) + .2, Z(38) + .4, *BAS, 'سد موهماند', 'باكستان', dx=250, dy=-140, size=48)
     count(v, t, A(38), Z(38), 0, 800, 1800, 640, 160, 'ميغاواط')
     source(v, t, A(38), A(39), SRC); return v
 @shot(A(39) - .25, A(40) - .25, 'cut')
 def s35(t):
-    v = asia.view(*BAS, 2.2, 0, 80, 36)
+    v = asia.view(*BAS, 2.9, 0, 80, 36)
     asia.ring(v, t, A(39), Z(39), *BAS, 55)
     stat(v, t, A(39), Z(39), '1.6', 'مليون متر مكعب', 1800, 300, size=150)
     source(v, t, A(39), A(40), SRC); return v
 @shot(A(40) - .25, A(41) - .25, 'cut')
 def s36(t):
-    v = asia.view(*BAS, 2.2, 0, 80, 36)
+    v = asia.view(*BAS, 2.9, 0, 80, 36)
     asia.route(v, t, A(40), Z(40), [(70.5, 33.5), (72.0, 34.6), (74.5, 33.8)], w=5)
     say(v, t, 40, ['ويحمي من *الفيضانات*'], 1800, 260, size=64)
     source(v, t, A(40), A(41), SRC); return v
 @shot(A(41) - .25, A(42) - .25, 'slab', .6)
 def s37(t):
-    v = asia.view(*BAS, 2.2, 0, 80, 36)
+    v = asia.view(*BAS, 2.9, 0, 80, 36)
     count(v, t, A(41), Z(41), 0, 2860, 1800, 300, 180, 'مليون وحدة كهرباء كل عام')
     source(v, t, A(41), A(42), SRC); return v
 @shot(A(42) - .25, A(44) - .25, 'push', .5)
@@ -267,31 +267,31 @@ def s40(t):
     source(v, t, A(45), A(46), SRC); return v
 @shot(A(46) - .25, A(47) - .25, 'iris', .6, c=(.5, .5))
 def s41(t):
-    v = amer.view(*HAV, 2.2, 0, 80, 36)
+    v = amer.view(*HAV, 2.9, 0, 80, 36)
     amer.spot(v, t, A(46), *HAV, r=9)
     amer.name(v, t, A(46) + .2, Z(46) + .4, *HAV, 'هافانا', 'كوبا', dx=240, dy=-140, size=48)
     money(v, t, A(46), Z(46), 35, 1800, 640, 150, unit='مليون دولار', cur='$', out=Z(46) + .4)
     source(v, t, A(46), A(47), SRC); return v
 @shot(A(47) - .25, A(48) - .25, 'cut')
 def s42(t):
-    v = amer.view(*HAV, 2.2, 0, 80, 36)
+    v = amer.view(*HAV, 2.9, 0, 80, 36)
     amer.route(v, t, A(47), Z(47), [(-82.6, 23.0), (-82.2, 23.2), (-81.8, 23.1)], w=5)
     say(v, t, 47, ['لإعادة تأهيل شبكة المياه والصرف الصحي'], 1800, 260, size=58)
     source(v, t, A(47), A(48), SRC); return v
 @shot(A(48) - .25, A(49) - .25, 'whip', .45)
 def s43(t):
-    v = amer.view(*CAS, 2.2, 0, 80, 36)
+    v = amer.view(*CAS, 2.9, 0, 80, 36)
     amer.spot(v, t, A(48), *CAS, r=9)
     amer.name(v, t, A(48) + .2, Z(48) + .4, *CAS, 'سانت لوسيا', 'مستشفى سانت جود', dx=250, dy=-140, size=46)
     source(v, t, A(48), A(49), SRC); return v
 @shot(A(49) - .25, A(50) - .25, 'slab', .6)
 def s44(t):
-    v = amer.view(*CAS, 2.2, 0, 80, 36)
+    v = amer.view(*CAS, 2.9, 0, 80, 36)
     money(v, t, A(49), Z(49), 75, 1800, 320, 180, unit='مليون دولار', cur='$', out=Z(49) + .4)
     source(v, t, A(49), A(50), SRC); return v
 @shot(A(50) - .25, A(52) - .25, 'whip', .45)
 def s45(t):
-    v = amer.view(*BRI, 2.2, 0, 80, 36)
+    v = amer.view(*BRI, 2.9, 0, 80, 36)
     amer.spot(v, t, A(50), *BRI, r=9)
     amer.name(v, t, A(50) + .2, Z(50) + .4, *BRI, 'سانت فنسنت والغرينادين', '', dx=270, dy=-140, size=44)
     money(v, t, A(50), Z(50), 50, 1800, 640, 150, unit='مليون دولار', cur='$', out=Z(51) + .3)
@@ -315,30 +315,30 @@ def s48(t):
     source(v, t, A(55), A(56), SRC); return v
 @shot(A(56) - .25, A(57) - .25, 'iris', .6, c=(.5, .5))
 def s49(t):
-    v = europe.view(19.8, 41.3, 2.2, 0, 80, 36)
+    v = europe.view(19.8, 41.3, 2.9, 0, 80, 36)
     europe.route(v, t, A(56), Z(57), [TIR, (19.9, 41.0), BEL], w=6)
     europe.name(v, t, A(56) + .2, Z(57) + .4, *TIR, 'طريق تيرانا إلباسان', 'ألبانيا', dx=260, dy=-140, size=44)
     source(v, t, A(56), A(57), SRC); return v
 @shot(A(57) - .25, A(58) - .25, 'slab', .6)
 def s50(t):
-    v = europe.view(19.8, 41.3, 2.2, 0, 80, 36)
+    v = europe.view(19.8, 41.3, 2.9, 0, 80, 36)
     money(v, t, A(57), Z(57), 74, 1800, 320, 180, unit='مليون دولار', cur='$', out=Z(57) + .4)
     source(v, t, A(57), A(58), SRC); return v
 @shot(A(58) - .25, A(59) - .25, 'cut')
 def s51(t):
-    v = europe.view(19.8, 41.3, 2.2, 0, 80, 36)
+    v = europe.view(19.8, 41.3, 2.9, 0, 80, 36)
     europe.spot(v, t, A(58), *TIR, r=8); europe.spot(v, t, A(58), *BEL, r=8)
     say(v, t, 58, ['طرق وجسور تعيد ربط *المدن* ببعضها'], 1800, 260, size=60)
     source(v, t, A(58), A(59), SRC); return v
 @shot(A(59) - .25, A(60) - .25, 'whip', .45)
 def s52(t):
-    v = europe.view(*BEL, 2.4, 0, 80, 36)
+    v = europe.view(*BEL, 3.0, 0, 80, 36)
     europe.spot(v, t, A(59), *BEL, r=9)
     europe.name(v, t, A(59) + .2, Z(59) + .4, *BEL, 'صربيا', 'أول مرة 2024', dx=220, dy=-140, size=48)
     source(v, t, A(59), A(60), SRC); return v
 @shot(A(60) - .25, A(62) - .25, 'slab', .6)
 def s53(t):
-    v = europe.view(*BEL, 2.4, 0, 80, 36)
+    v = europe.view(*BEL, 3.0, 0, 80, 36)
     steps(v, t, [('زراعة', W(61, 'للزراعة')), ('تعليم', W(61, 'والتعليم')), ('طاقة', W(61, 'والطاقة'))], 1750, 650, out=A(62) - .3)
     money(v, t, A(60), Z(60), 205, 1800, 300, 170, unit='مليون دولار', cur='$', out=Z(61))
     source(v, t, A(60), A(62), SRC); return v
@@ -410,13 +410,13 @@ def s64(t):
     source(v, t, A(86), A(88), SRC); return v
 @shot(A(88) - .25, A(89) - .25, 'cut')
 def s65(t):
-    v = africa.view(*KAM, 2.2, 0, 80, 36)
+    v = africa.view(*KAM, 2.9, 0, 80, 36)
     africa.spot(v, t, A(88), *KAM, r=9)
     count(v, t, A(88), Z(88), 0, 62, 1800, 320, 180, 'ألف إنسان كل عام')
     source(v, t, A(88), A(89), SRC); return v
 @shot(A(89) - .25, A(90) - .25, 'cut')
 def s66(t):
-    v = africa.view(*KIG, 2.2, 0, 80, 36)
+    v = africa.view(*KIG, 2.9, 0, 80, 36)
     africa.spot(v, t, A(89), *KIG, r=9)
     years(v, t, A(89), A(90), ['1986', '2025'], 0, 1, y=760, size=140)
     source(v, t, A(89), A(90), SRC); return v
@@ -542,7 +542,7 @@ def s84(t):
     source(v, t, A(192), A(205), SRC); return v
 @shot(A(205) - .25, A(215) - .25, 'iris', .6, c=(.5, .5))
 def s85(t):
-    v = arab.view(*RIY, 2.4, 0, 80, 36)
+    v = arab.view(*RIY, 3.0, 0, 80, 36)
     arab.spot(v, t, A(205), *RIY, r=9)
     say(v, t, 205, ['عودوا معي إلى الرياض عام ألف وتسعمائة وأربعة وسبعين'], 1800, 220, size=58)
     say(v, t, 206, ['إلى ذلك المرسوم الملكي رقم ثمانية وأربعين'], 1800, 360, size=58)

@@ -103,10 +103,10 @@ BUS*=db(-1.6*duck).astype(F)[:,None]
 def benv(x): y=f_(x,300,4500); return 10*np.log10(uniform_filter1d((y[:N//H_*H_].reshape(-1,H_)**2).mean(1),5)+1e-12)
 va=benv(VO.mean(1)); fb=benv(BUS.mean(1)); gd=np.where(va>-33,np.clip(va-7.5-fb,-15,0),0.); gd=uniform_filter1d(minimum_filter1d(gd,7),5); GD=1-db(np.interp(np.arange(N)/H_-.5,np.arange(len(gd)),gd)).astype(F)   # while he speaks, effects step out of the speech band only
 for i in (0,1): x=f_(BUS[:,i],38,None).astype(F); md=f_(x,420,3400,1).astype(F); BUS[:,i]=x-md*np.minimum(GD*1.08,1.); del x,md; gc.collect()
-del GD; print('speech-band ducking active in %.1f%% of the film'%(100*(gd<-1).mean())); AMB*=db(-2.5*duck).astype(F)[:,None]
+del GD; print('speech-band ducking active in %.1f%% of the film'%(100*(gd<-1).mean())); AMB*=0   # owner 2027-01-01: NO continuous place bed (air/water/birds) — voice + effects only
 MG=2.9; ff=int(.9*SR); fin=np.ones(N,F); fin[-ff:]=np.linspace(1,0,ff); fin[:int(.06*SR)]=np.linspace(0,1,int(.06*SR))
 R=lambda x:20*np.log10(np.sqrt((x.astype(F)**2).mean())+1e-9); q5=slice(None,None,5); s=duck[q5]>.9; q=duck[q5]<.15; print('under speech: voice %.1f fx %.1f place %.1f | pauses: fx %.1f place %.1f'%(R(VO[q5][s]),R(BUS[q5][s]),R(AMB[q5][s]),R(BUS[q5][q]),R(AMB[q5][q])))
-BUS+=AMB; del AMB; gc.collect(); BUS*=(fin*F(db(MG)))[:,None]; sf.write('audio/fx_only.wav',BUS,SR,subtype='PCM_24'); VO*=F(db(MG)); VO+=BUS; del BUS; gc.collect(); M=VO
+del AMB; gc.collect(); BUS*=(fin*F(db(MG)))[:,None]; sf.write('audio/fx_only.wav',BUS,SR,subtype='PCM_24'); VO*=F(db(MG)); VO+=BUS; del BUS; gc.collect(); M=VO
 pk=np.abs(M).max(1); need=np.minimum(1,db(-2.4)/np.maximum(pk,1e-9)).astype(F); w=int(.006*SR); gn=uniform_filter1d(minimum_filter1d(need,w*2+1),w); M*=gn[:,None]
 sf.write('audio/master.wav',M,SR,subtype='PCM_24'); print('limiter max %.1f dB'%(20*np.log10(gn.min())))
 

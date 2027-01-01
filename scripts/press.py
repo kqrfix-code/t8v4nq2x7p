@@ -31,8 +31,8 @@ def _paper(kind,seed,W=360,H=480): # one printed page, drawn: letter, table, map
             for i in range(20): y=(268 if c0==24 else 98)+i*17; y<H-24 and cv2.line(o,(c0,y),(c0+W//2-36,y),(158,154,146),4,L)
     n=r.normal(0,3,(H,W,1)); return np.clip(o+n,0,255).astype(np.uint8)
 def _room(s):
-    for n_,c_ in (('navy','#22344E'),('red','#B3392E'),('wood_c','#5A3E28')): mat(n_,c_,rough=5,f0=.02)   # a no-op when the story already has them
-    m=MATS; w,h=s.w,s.h; tex('sk_'+s.key,s._print()[...,::-1]); SF.skin('cork_p','felt','#6B4F38',seed=9,rough=5,f0=.02); m=MATS; bd=mat(s.key,'#ffffff','sk_'+s.key,f0=.03,rough=4,lit=.12); y=TOP+.03+h/2; g=[]; r=random.Random(7)
+    for n_,c_ in (('navy','#22344E'),('red','#B3392E'),('wood_c','#A8743A')): mat(n_,c_,rough=5,f0=.02)   # a no-op when the story already has them
+    m=MATS; w,h=s.w,s.h; tex('sk_'+s.key,s._print()[...,::-1]); SF.skin('cork_p','felt','#E8A85C',seed=9,rough=5,f0=.02); m=MATS; bd=mat(s.key,'#ffffff','sk_'+s.key,f0=.03,rough=4,lit=.12); y=TOP+.03+h/2; g=[]; r=random.Random(7)
     g+=[plane(w,h,.08).at(0,y,0).mat(bd),SF.uv(rbox(w+.10,h+.10,.03,.006,2),3,1.5).at(0,y,-.018).mat(m['iron'])]
     for x,yy,a,b in ((0,y+h/2+.035,w+.14,.07),(0,y-h/2-.030,w+.14,.06)): g+=[SF.uv(rbox(a,b,.055,.010,3),3,.12).at(x,yy,0).mat(m['planks_d'])]
     for sx in(-1,1): g+=[SF.uv(rbox(.07,h+.13,.055,.010,3),.12,1.6).at(sx*(w/2+.035),y,0).mat(m['planks_d'])]+[rbox(.12,.12,.012,.003,1).at(sx*(w/2+.02),y+sy*(h/2+.02),.026).mat(m['brass_b']) for sy in(-1,1)]
