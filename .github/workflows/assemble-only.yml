@@ -1,0 +1,72 @@
+name: Assemble Only AVX-512
+"on":
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "رقم التشغيل المصدر الذي فيه مقاطع seg-* و audio-master"
+        type: string
+        required: true
+      title:
+        description: "عنوان ملف الفيلم"
+        type: string
+        default: "film"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+          key: film-deps-v1-${{ runner.os }}
+          restore-keys: |
+            film-deps-v1-
+      - name: "0) AVX-512 gate — التجميع أيضاً على جهاز AVX-512 (أمر المالك)"
+        run: |
+          grep -m1 "model name" /proc/cpuinfo || true
+          if grep -q avx512f /proc/cpuinfo; then echo "AVX512F: YES"; else echo "AVX512F: NO — assemble must run on AVX-512 too"; exit 1; fi
+      - name: "Download rendered shots from source run"
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: scripts/out/seg
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: "Download master audio + timing from source run"
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-master
+          path: scripts
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: "Setup ffmpeg + python deps for finish chain (numpy/cv2/Pillow/scipy...) — no engine compile"
+        working-directory: scripts
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          python3 -c "import numpy, cv2, PIL, scipy" 2>/dev/null || pip install --break-system-packages -q numpy scipy opencv-python-headless Pillow mapbox_earcut uharfbuzz fonttools soundfile shapely skia-python pyproj h5py pyshp
+          python3 -c "import numpy, cv2, PIL, scipy; import render; print('finish import chain OK')"
+      - name: "6) Finish + QC + thumbnail"
+        working-directory: scripts
+        run: |
+          ls out/seg/ | head -50; ls -lh audio/
+          test -f audio/master.wav || { echo "audio/master.wav missing"; exit 1; }
+          ls out/seg/s*.mp4 | wc -l
+          python3 finish.py "${{ inputs.title }}"; python3 qc.py || true; python3 thumb.py || true
+          test -f "out/${{ inputs.title }}.mp4" || { echo "final mp4 missing"; exit 1; }
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-output
+          path: |
+            scripts/out/**
+            scripts/in/words.json
+            scripts/in/voice.srt
+            scripts/script.txt
+          retention-days: 7
+          if-no-files-found: warn

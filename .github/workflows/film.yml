@@ -126,7 +126,8 @@ jobs:
         working-directory: scripts
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
-          python3 -c "import numpy" 2>/dev/null || pip install --break-system-packages -q numpy
+          python3 -c "import numpy, cv2, PIL, scipy" 2>/dev/null || pip install --break-system-packages -q numpy scipy opencv-python-headless Pillow mapbox_earcut uharfbuzz fonttools soundfile shapely skia-python pyproj h5py pyshp
+          python3 -c "import numpy, cv2, PIL, scipy; import render; print('finish import chain OK')"
       - name: "6) Finish + QC + thumbnail"
         working-directory: scripts
         run: |
