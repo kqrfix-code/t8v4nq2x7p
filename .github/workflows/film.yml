@@ -20,7 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]
+        max-parallel: 64
     steps:
       - uses: actions/checkout@v4
       - name: "0) AVX-512 gate — المعالج أولاً"
@@ -55,7 +56,7 @@ jobs:
         if: matrix.shard == 0
         working-directory: scripts
         run: |
-          python3 sounds.py
+          GRAIN=2 python3 sounds.py
           ls -lh audio/
           test -f audio/master.wav && echo "master.wav OK" || { echo "master.wav MISSING"; exit 1; }
       - name: "5) Render my shard (30fps, frame-by-frame)"
@@ -67,9 +68,19 @@ jobs:
           if [ "${{ inputs.mode }}" = "smoke" ]; then
             if [ "${{ matrix.shard }}" = "0" ]; then python3 render.py 0; else echo "smoke: other shards idle"; fi
           else
-            RANGE=$(TOTAL=$TOTAL SHARD=${{ matrix.shard }} python3 -c "import os; n=int(os.environ['TOTAL'])+1; s=int(os.environ['SHARD']); a=s*n//3; b=(s+1)*n//3-1; print(' '.join(str(i) for i in range(a,b+1)))")
+            RANGE=$(python3 render.py list | SHARD=${{ matrix.shard }} python3 -c "
+import sys,os
+rows=[]
+for ln in sys.stdin:
+    p=ln.split()
+    if len(p)>=5 and p[0].isdigit(): rows.append((int(p[0]),int(p[4])))
+NS=64; bins=[[] for _ in range(NS)]; load=[0]*NS
+for i,f in sorted(rows,key=lambda q:-q[1]):
+    k=min(range(NS),key=lambda j:load[j]); bins[k].append(i); load[k]+=f
+s=int(os.environ['SHARD']); print(' '.join(str(i) for i in sorted(bins[s]))); print(f'shard {s}: shots {sorted(bins[s])} frames {load[s]}',file=sys.stderr)
+")
             echo "shard ${{ matrix.shard }} renders: $RANGE"
-            python3 render.py $RANGE
+            TH=0 GRAIN=2 python3 render.py $RANGE
           fi
           ls -lh out/seg/
       - uses: actions/upload-artifact@v4
