@@ -30,7 +30,6 @@ jobs:
             ~/.cache/pip
             ~/.cache/ms-playwright
             ~/.cache/arabic-motion
-            /usr/lib/llvm-*
           key: film-deps-v1-${{ runner.os }}
           restore-keys: |
             film-deps-v1-
